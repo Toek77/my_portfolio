@@ -20,6 +20,15 @@
       TOP BAR
     ============================================================ -->
     <header :class="['topbar', scrolled && 'topbar--scrolled']">
+      <!-- Hamburger (mobile only) -->
+      <button
+        class="topbar__hamburger"
+        @click="toggleSidebar"
+        :aria-label="sidebarOpen ? 'Close menu' : 'Open menu'"
+      >
+        <span :class="['hamburger-line', sidebarOpen && 'open']" />
+      </button>
+
       <router-link to="/" class="topbar__logo">
         <span class="logo-icon">&lt;/&gt;</span>
         <span class="logo-text">Toek<span class="logo-dot">.</span></span>
@@ -58,9 +67,17 @@
     </header>
 
     <!-- ============================================================
+      MOBILE BACKDROP
+    ============================================================ -->
+    <div
+      :class="['sidebar-backdrop', isMobile && sidebarOpen && 'sidebar-backdrop--visible']"
+      @click="closeSidebar"
+    />
+
+    <!-- ============================================================
       LEFT SIDEBAR
     ============================================================ -->
-    <aside :class="['sidebar', !sidebarOpen && 'sidebar--collapsed']">
+    <aside :class="['sidebar', sidebarClasses]">
       <div v-show="sidebarOpen" class="sidebar__inner">
         <nav class="sidebar__nav">
           <router-link
@@ -69,6 +86,7 @@
             :to="link.to"
             class="sidebar__link"
             :class="{ 'sidebar__link--active': isActive(link.to) }"
+            @click="onNavClick"
           >
             <span class="sidebar__link-text">{{ link.label }}</span>
           </router-link>
@@ -99,8 +117,9 @@
       </div>
     </aside>
 
-    <!-- Sidebar toggle (floats independently) -->
+    <!-- Sidebar toggle (desktop only) -->
     <button
+      v-show="!isMobile"
       class="sidebar__toggle"
       :class="{ 'sidebar__toggle--collapsed': !sidebarOpen }"
       @click="sidebarOpen = !sidebarOpen"
@@ -115,7 +134,7 @@
     <!-- ============================================================
       MAIN CONTENT
     ============================================================ -->
-    <main :class="['main-content', !sidebarOpen && 'main-content--expanded']">
+    <main :class="mainClasses">
       <router-view v-slot="{ Component }">
         <transition name="page" mode="out-in">
           <component :is="Component" :theme="theme" />
@@ -139,7 +158,21 @@ const { theme, manualOverride, autoTheme, setTheme, THEMES } = useTheme()
 const route = useRoute()
 const scrolled = ref(false)
 const themeOpen = ref(false)
-const sidebarOpen = ref(true)
+const windowWidth = ref(window.innerWidth)
+const sidebarOpen = ref(windowWidth.value > 900)
+
+const isMobile = computed(() => windowWidth.value <= 900)
+
+const sidebarClasses = computed(() => ({
+  'sidebar--collapsed': !sidebarOpen.value && !isMobile.value,
+  'sidebar--mobile': isMobile.value,
+  'sidebar--mobile-open': isMobile.value && sidebarOpen.value,
+}))
+
+const mainClasses = computed(() => ({
+  'main-content': true,
+  'main-content--expanded': !sidebarOpen.value || isMobile.value,
+}))
 
 function isActive(to: string) {
   if (to === '/') return route.path === '/'
@@ -147,19 +180,44 @@ function isActive(to: string) {
 }
 
 function cycleTheme() {
-  const keys = Object.keys(THEMES)
-  const current = manualOverride.value || autoTheme.value.name
+  const keys = Object.keys(THEMES) as string[]
+  const current = (manualOverride.value || autoTheme.value.name)!
   const idx = keys.indexOf(current)
-  const next = keys[(idx + 1) % keys.length]
+  const next = keys[(idx + 1) % keys.length]!
   setTheme(next)
+}
+
+function toggleSidebar() {
+  sidebarOpen.value = !sidebarOpen.value
+}
+
+function closeSidebar() {
+  sidebarOpen.value = false
+}
+
+function onNavClick() {
+  if (isMobile.value) {
+    sidebarOpen.value = false
+  }
+}
+
+function onResize() {
+  windowWidth.value = window.innerWidth
 }
 
 function onScroll() {
   scrolled.value = window.scrollY > 10
 }
 
-onMounted(() => window.addEventListener('scroll', onScroll))
-onUnmounted(() => window.removeEventListener('scroll', onScroll))
+onMounted(() => {
+  window.addEventListener('scroll', onScroll)
+  window.addEventListener('resize', onResize)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('resize', onResize)
+})
 
 const cssVars = computed(() => ({
   '--bg': theme.value.bg,
@@ -264,6 +322,76 @@ function fireflyStyle(i: number) {
   margin-left: 8px;
 }
 
+/* Hamburger button (mobile only) */
+.topbar__hamburger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: transparent;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 12px;
+  transition: all 0.3s;
+}
+.topbar__hamburger:hover {
+  border-color: var(--primary);
+}
+
+.hamburger-line,
+.hamburger-line::before,
+.hamburger-line::after {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--muted);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+.hamburger-line::before,
+.hamburger-line::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+.hamburger-line::before { top: -6px; }
+.hamburger-line::after  { top:  6px; }
+
+.hamburger-line.open {
+  background: transparent;
+}
+.hamburger-line.open::before {
+  top: 0;
+  transform: rotate(45deg);
+  background: var(--primary);
+}
+.hamburger-line.open::after {
+  top: 0;
+  transform: rotate(-45deg);
+  background: var(--primary);
+}
+
+/* ============================================================
+  BACKDROP (mobile)
+============================================================ */
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 150;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.sidebar-backdrop--visible {
+  display: block;
+  opacity: 1;
+}
+
 /* ============================================================
   LEFT SIDEBAR
 ============================================================ */
@@ -274,7 +402,7 @@ function fireflyStyle(i: number) {
   height: calc(100vh - 72px);
   background: var(--surface);
   border-right: 1px solid var(--border);
-  z-index: 100;
+  z-index: 175;
   padding: 20px 0;
   display: flex;
   flex-direction: column;
@@ -286,7 +414,19 @@ function fireflyStyle(i: number) {
   border-right-color: transparent;
 }
 
-/* Collapse toggle button */
+/* Mobile sidebar: hidden off-screen by default, slides in as overlay */
+.sidebar--mobile {
+  transform: translateX(-100%);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 280px;
+  max-width: 85vw;
+}
+.sidebar--mobile-open {
+  transform: translateX(0);
+  box-shadow: 8px 0 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Collapse toggle button (desktop only) */
 .sidebar__toggle {
   position: fixed;
   top: 83px;
@@ -476,12 +616,31 @@ function fireflyStyle(i: number) {
 .page-enter-from { opacity: 0; transform: translateY(20px); }
 .page-leave-to { opacity: 0; transform: translateY(-10px); }
 
-/* Responsive */
+/* ============================================================
+  RESPONSIVE
+============================================================ */
 @media (max-width: 900px) {
-  .sidebar { display: none; }
-  .main-content { margin-left: 0; }
-  .main-content--expanded { margin-left: 0; }
-  .topbar { padding: 0 16px; }
-  .hire-btn { display: none; }
+  .topbar {
+    padding: 0 16px;
+  }
+  .topbar__hamburger {
+    display: flex;
+  }
+  .hire-btn {
+    display: none;
+  }
+
+  /* Sidebar toggle is desktop-only, hidden on mobile */
+  .sidebar__toggle {
+    display: none;
+  }
+
+  /* Main content always full-width on mobile */
+  .main-content {
+    margin-left: 0;
+  }
+  .main-content--expanded {
+    margin-left: 0;
+  }
 }
 </style>
