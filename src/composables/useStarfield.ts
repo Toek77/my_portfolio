@@ -75,7 +75,7 @@ export function initStarfield(
         x: Math.random() * canvas!.width,
         y: Math.random() * canvas!.height,
         radius: 120 + Math.random() * 200,
-        color: colors[i],
+        color: colors[i]!,
         vx: (Math.random() - 0.5) * 0.15,
         vy: (Math.random() - 0.5) * 0.15,
       })
@@ -133,7 +133,7 @@ export function initStarfield(
     // Shooting stars
     trySpawnShootingStar()
     for (let i = shootingStars.length - 1; i >= 0; i--) {
-      const ss = shootingStars[i]
+      const ss = shootingStars[i]!
       ss.x += ss.vx
       ss.y += ss.vy
       ss.life++

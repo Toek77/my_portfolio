@@ -144,12 +144,12 @@ export const THEMES: Record<string, Theme> = {
 }
 
 function getAutoTheme(hour: number): Theme {
-  if (hour >= 0 && hour < 5) return THEMES.midnight
-  if (hour >= 5 && hour < 8) return THEMES.dawn
-  if (hour >= 8 && hour < 12) return THEMES.morning
-  if (hour >= 12 && hour < 16) return THEMES.day
-  if (hour >= 16 && hour < 19) return THEMES.evening
-  return THEMES.night
+  if (hour >= 0 && hour < 5) return THEMES.midnight!
+  if (hour >= 5 && hour < 8) return THEMES.dawn!
+  if (hour >= 8 && hour < 12) return THEMES.morning!
+  if (hour >= 12 && hour < 16) return THEMES.day!
+  if (hour >= 16 && hour < 19) return THEMES.evening!
+  return THEMES.night!
 }
 
 export function useTheme() {
@@ -159,7 +159,7 @@ export function useTheme() {
 
   const theme = computed<Theme>(() => {
     if (manualOverride.value && THEMES[manualOverride.value]) {
-      return THEMES[manualOverride.value]
+      return THEMES[manualOverride.value]!
     }
     return autoTheme.value
   })
