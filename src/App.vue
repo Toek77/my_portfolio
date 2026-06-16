@@ -57,12 +57,10 @@
         </a>
 
         <a :href="personal.linkedin" target="_blank" rel="noopener" class="topbar__icon-btn" title="LinkedIn">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
             <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
           </svg>
         </a>
-
-        <a :href="'mailto:' + personal.email" class="btn-primary hire-btn">Hire Me</a>
       </div>
     </header>
 
@@ -261,48 +259,51 @@ function fireflyStyle(i: number) {
 .topbar {
   position: fixed;
   top: 0; left: 0; right: 0;
-  height: 72px;
+  height: 64px;
   z-index: 200;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 40px;
-  background: transparent;
-  border-bottom: 1px solid transparent;
-  transition: background 0.4s ease, backdrop-filter 0.4s ease, border-color 0.4s ease;
+  background: rgba(8, 9, 26, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.4s ease, border-color 0.4s ease;
 }
 .topbar--scrolled {
-  background: rgba(15, 17, 40, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom-color: var(--border);
+  background: rgba(15, 17, 40, 0.88);
+}
+.light-mode .topbar {
+  background: rgba(255, 255, 255, 0.75);
 }
 .light-mode .topbar--scrolled {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
 }
 
 .topbar__logo {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   text-decoration: none;
   color: var(--text);
   font-weight: 700;
-  font-size: 24px;
+  font-size: 22px;
   font-family: var(--font-head);
+  letter-spacing: -0.5px;
 }
-.logo-icon { color: var(--primary); font-family: var(--font-mono); font-size: 26px; }
+.logo-icon { color: var(--primary); font-family: var(--font-mono); font-size: 22px; }
 .logo-dot { color: var(--primary); }
 
 .topbar__actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
 }
 
 .topbar__icon-btn {
-  width: 44px; height: 44px;
-  border-radius: 12px;
+  width: 40px; height: 40px;
+  border-radius: 10px;
   background: transparent;
   border: 1px solid var(--border);
   color: var(--muted);
@@ -315,26 +316,19 @@ function fireflyStyle(i: number) {
 }
 .topbar__icon-btn:hover { color: var(--primary); border-color: var(--primary); }
 
-.hire-btn {
-  padding: 10px 24px;
-  font-size: 14px;
-  border-radius: 10px;
-  margin-left: 8px;
-}
-
 /* Hamburger button (mobile only) */
 .topbar__hamburger {
   display: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
   background: transparent;
   border: 1px solid var(--border);
   cursor: pointer;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  margin-right: 12px;
+  margin-right: 8px;
   transition: all 0.3s;
 }
 .topbar__hamburger:hover {
@@ -345,7 +339,7 @@ function fireflyStyle(i: number) {
 .hamburger-line::before,
 .hamburger-line::after {
   display: block;
-  width: 20px;
+  width: 18px;
   height: 2px;
   background: var(--muted);
   border-radius: 2px;
@@ -358,8 +352,8 @@ function fireflyStyle(i: number) {
   position: absolute;
   left: 0;
 }
-.hamburger-line::before { top: -6px; }
-.hamburger-line::after  { top:  6px; }
+.hamburger-line::before { top: -5px; }
+.hamburger-line::after  { top:  5px; }
 
 .hamburger-line.open {
   background: transparent;
@@ -397,9 +391,9 @@ function fireflyStyle(i: number) {
 ============================================================ */
 .sidebar {
   position: fixed;
-  top: 72px; left: 0;
+  top: 64px; left: 0;
   width: 260px;
-  height: calc(100vh - 72px);
+  height: calc(100vh - 64px);
   background: var(--surface);
   border-right: 1px solid var(--border);
   z-index: 175;
@@ -429,7 +423,7 @@ function fireflyStyle(i: number) {
 /* Collapse toggle button (desktop only) */
 .sidebar__toggle {
   position: fixed;
-  top: 83px;
+  top: 74px;
   left: 276px;
   z-index: 300;
   display: flex;
@@ -576,7 +570,7 @@ function fireflyStyle(i: number) {
 ============================================================ */
 .main-content {
   margin-left: 260px;
-  padding-top: 72px;
+  padding-top: 64px;
   min-height: 100vh;
   position: relative;
   z-index: 2;
@@ -622,25 +616,36 @@ function fireflyStyle(i: number) {
 @media (max-width: 900px) {
   .topbar {
     padding: 0 16px;
+    height: 56px;
+  }
+  .topbar__logo {
+    font-size: 20px;
+  }
+  .logo-icon { font-size: 20px; }
+  .topbar__icon-btn {
+    width: 36px; height: 36px;
   }
   .topbar__hamburger {
     display: flex;
-  }
-  .hire-btn {
-    display: none;
+    width: 36px; height: 36px;
   }
 
-  /* Sidebar toggle is desktop-only, hidden on mobile */
-  .sidebar__toggle {
-    display: none;
+  .sidebar {
+    top: 56px;
+    height: calc(100vh - 56px);
   }
 
-  /* Main content always full-width on mobile */
   .main-content {
     margin-left: 0;
+    padding-top: 56px;
   }
   .main-content--expanded {
     margin-left: 0;
+  }
+
+  /* Sidebar toggle is desktop-only */
+  .sidebar__toggle {
+    display: none;
   }
 }
 </style>

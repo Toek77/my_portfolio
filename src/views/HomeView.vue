@@ -23,12 +23,12 @@
           <p class="hero__tagline fade-up">{{ personal.tagline }}</p>
 
           <div class="hero__stack fade-up">
-            <span v-for="t in ['Vue.js','NestJS','PostgreSQL','TypeScript','Docker']" :key="t" class="pill">{{ t }}</span>
+            <span v-for="t in ['Vue 3','NestJS','PostgreSQL','TypeScript','Tailwind CSS']" :key="t" class="pill">{{ t }}</span>
           </div>
 
           <div class="hero__actions fade-up">
             <router-link to="/contact" class="btn-primary">Got a project?</router-link>
-            <a :href="personal.github" target="_blank" class="btn-ghost">My Resume</a>
+            <a :href="personal.linkedin" target="_blank" rel="noopener" class="btn-ghost">LinkedIn</a>
           </div>
         </div>
 
@@ -104,15 +104,16 @@
     <!-- ============================================================
       CTA
     ============================================================ -->
-    <section class="cta-section">
+    <section class="cta-section fade-up">
       <hr class="cta-rule" />
-      <h2 class="cta-heading fade-up">
+      <span class="cta-eyebrow mono">// open to work</span>
+      <h2 class="cta-heading">
         Let's work <span class="cta-accent">together</span><span class="cta-dot">.</span>
       </h2>
-      <p class="cta-sub fade-up">
+      <p class="cta-sub">
         Open to internship opportunities and interesting projects. Whether you want to collaborate or just chat about tech — I'm here.
       </p>
-      <router-link to="/contact" class="btn-primary fade-up">Open Connection</router-link>
+      <router-link to="/contact" class="btn-primary">Open Connection</router-link>
     </section>
   </div>
 </template>
@@ -129,10 +130,10 @@ import { useScrollReveal } from '../composables/useScrollReveal'
 useScrollReveal()
 
 const statsData = [
-  { value: 5, label: 'Projects<br />Built' },
+  { value: 3, label: 'Projects<br />Built', plus: false },
   { value: 10, label: 'Technologies<br />Learned' },
-  { value: 3, label: 'Years<br />Learning' },
-  { value: 2, label: 'Achievements<br />Earned' },
+  { value: 4, label: 'Years<br />Learning', plus: false },
+  { value: 2, label: 'Languages<br />Spoken', plus: false },
 ]
 
 const svcFloatAnims = [
@@ -307,23 +308,32 @@ const svcFloatAnims = [
    CTA
    ============================================================ */
 .cta-section {
-  padding: 80px 0 0;
+  padding: 40px 0 0;
   text-align: center;
 }
 
 .cta-rule {
   border: none;
   border-top: 1px solid var(--border);
-  margin-bottom: 64px;
+  margin-bottom: 48px;
+}
+
+.cta-eyebrow {
+  display: block;
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
 }
 
 .cta-heading {
-  font-size: clamp(2.8rem, 6vw, 5rem);
-  font-weight: 800;
-  letter-spacing: -2px;
-  line-height: 1.05;
-  margin-bottom: 24px;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
   color: var(--text);
+  margin: 0 0 20px;
 }
 
 .cta-dot { color: var(--accent); }
@@ -336,13 +346,11 @@ const svcFloatAnims = [
 }
 
 .cta-sub {
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   color: var(--muted);
   line-height: 1.7;
-  margin-bottom: 36px;
+  margin: 0 auto 32px;
   max-width: 520px;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 /* ============================================================
@@ -392,19 +400,17 @@ const svcFloatAnims = [
 
 @media (max-width: 768px) {
   .home-page {
-    padding: 40px 24px 80px;
+    padding: 40px 32px 80px;
   }
 
   .services-grid {
     grid-template-columns: 1fr;
+    max-width: 420px;
+    margin: 0 auto;
   }
 
   .hero__name {
     font-size: clamp(2.5rem, 10vw, 3.5rem);
-  }
-
-  .cta-heading {
-    font-size: clamp(2rem, 8vw, 3rem);
   }
 
   .stats-section { padding: 20px 0 60px; }
@@ -414,11 +420,11 @@ const svcFloatAnims = [
 
 @media (max-width: 500px) {
   .home-page {
-    padding: 20px 16px 60px;
+    padding: 20px 20px 60px;
   }
 
   .hero { padding: 24px 0 48px; }
-  .hero__actions { flex-direction: column; }
+  .hero__actions { flex-direction: column; align-items: center; }
   .hero__badge { font-size: 12px; padding: 6px 14px; margin-bottom: 28px; }
 
   .service-card { padding: 24px; }

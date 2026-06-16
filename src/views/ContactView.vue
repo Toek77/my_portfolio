@@ -53,6 +53,18 @@
           <div class="info-row">
             <div class="icon-box">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <div class="info-text">
+              <span class="label">Phone</span>
+              <span class="value">{{ personal.phone }}</span>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="icon-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="12" cy="12" r="10"/>
                 <polyline points="12 6 12 12 16 14"/>
               </svg>
@@ -223,7 +235,7 @@ useScrollReveal()
   grid-template-columns: 1fr 1fr;
   grid-template-rows: auto auto;
   gap: 28px;
-  max-width: 900px;
+  max-width: 700px;
   margin: 0 auto;
 }
 
@@ -439,7 +451,7 @@ a.value:hover {
 }
 
 @media (max-width: 800px) {
-  .contact-page { padding: 40px 24px 60px; }
+  .contact-page { padding: 40px 32px 60px; }
 
   .boxes-grid {
     grid-template-columns: 1fr;
@@ -456,7 +468,7 @@ a.value:hover {
 }
 
 @media (max-width: 500px) {
-  .contact-page { padding: 24px 16px 48px; }
+  .contact-page { padding: 24px 20px 48px; }
 
   .social-grid {
     grid-template-columns: 1fr;

@@ -88,12 +88,17 @@ const tlFloatAnims = [
   'float-3 5.5s ease-in-out 0.6s infinite',
   'float-4 7s ease-in-out 0.2s infinite',
   'float-5 6s ease-in-out 0.5s infinite',
+  'float-6 5.8s ease-in-out 0.7s infinite',
+  'float-7 6.3s ease-in-out 0.9s infinite',
+  'float-8 7.2s ease-in-out 0.1s infinite',
+  'float-1 5.2s ease-in-out 0.4s infinite',
+  'float-3 6.8s ease-in-out 0.8s infinite',
 ]
 
 const cardFloatAnims: Record<string, string> = {
   frontend: 'float-stat-a 6s ease-in-out 0s infinite',
   backend: 'float-stat-b 7s ease-in-out 0.8s infinite',
-  devops: 'float-stat-c 5.8s ease-in-out 1.6s infinite',
+  tools: 'float-stat-c 5.8s ease-in-out 1.6s infinite',
 }
 </script>
 
@@ -287,8 +292,8 @@ const cardFloatAnims: Record<string, string> = {
 }
 
 @media (max-width: 900px) {
-  .skills-page { padding: 40px 24px 80px; }
-  .stack-grid { grid-template-columns: 1fr; }
+  .skills-page { padding: 40px 32px 80px; }
+  .stack-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
 
   .timeline-line { left: 20px; }
   .tl--left,
@@ -298,7 +303,7 @@ const cardFloatAnims: Record<string, string> = {
 }
 
 @media (max-width: 500px) {
-  .skills-page { padding: 24px 16px 60px; }
+  .skills-page { padding: 24px 20px 60px; }
   .stack-card { padding: 24px; }
   .tl-card { padding: 20px 24px; }
 }

@@ -4,7 +4,7 @@
       <span class="section-label">// projects</span>
       <h1 class="projects-title">All Projects</h1>
       <p class="projects-sub">
-        A selection of projects spanning full-stack web applications, APIs, and tools.
+        Projects built with Vue 3, NestJS, and more — from team collaborations to solo builds.
       </p>
     </header>
 
@@ -29,6 +29,8 @@
         <div class="proj-text" :style="{ animation: projFloatAnims[i] }">
           <span class="proj-num mono">{{ String(i + 1).padStart(2, '0') }}</span>
           <span class="proj-line" />
+          <span class="proj-type mono">{{ p.type }}</span>
+          <span class="proj-date mono">{{ p.date }}</span>
           <h2 class="proj-title">{{ p.title }}</h2>
           <p class="proj-desc">{{ p.desc }}</p>
 
@@ -150,6 +152,16 @@ const projFloatAnims = [
   background: var(--accent);
   opacity: 0.5;
 }
+.proj-type {
+  font-size: 12px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.proj-date {
+  font-size: 11px;
+  color: var(--muted);
+}
 .proj-title { font-size: 1.8rem; font-weight: 800; color: var(--text); letter-spacing: -1px; line-height: 1.2; }
 .proj-desc { font-size: 0.95rem; color: var(--muted); line-height: 1.7; }
 .proj-tags { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -177,7 +189,7 @@ const projFloatAnims = [
   .projects-page { padding: 60px 40px 100px; }
 }
 @media (max-width: 768px) {
-  .projects-page { padding: 40px 24px 60px; }
+  .projects-page { padding: 40px 32px 60px; }
   .project-row {
     grid-template-columns: 1fr;
     gap: 32px;

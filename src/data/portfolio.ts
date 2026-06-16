@@ -4,6 +4,7 @@ export interface Personal {
   tagline: string
   bio: string
   email: string
+  phone: string
   location: string
   timezone: string
   github: string
@@ -26,6 +27,7 @@ export interface Project {
   id: number
   title: string
   type: string
+  date: string
   desc: string
   tags: string[]
   tagColors: string[]
@@ -66,29 +68,45 @@ export const navLinks: NavLink[] = [
 
 export const personal: Personal = {
   name: 'Tak Toek',
-  title: 'Full-Stack Web Developer Intern',
-  tagline: 'Building real-world apps one commit at a time.',
-  bio: "I'm a web development student at the Institute of Technology of Cambodia, passionate about building complete applications from database to UI. I work mainly with Vue 3 on the frontend and NestJS on the backend. Currently looking for a frontend or full-stack internship.",
-  email: 'toek@email.com',
+  title: 'Web Developer — Intern Candidate',
+  tagline: 'Turning ideas into real, functional web products.',
+  bio: "I'm Tak Toek, a Year 4 Computer Science student at the Institute of Technology of Cambodia (ITC), passionate about turning ideas into real, functional web products. I enjoy building clean interfaces and connecting them to solid backends — from Vue 3 frontends to NestJS APIs and PostgreSQL databases. Currently seeking a web development internship.",
+  email: 'toektak77@gmail.com',
+  phone: '(+855) 098 952 323',
   location: 'Phnom Penh, Cambodia',
   timezone: 'GMT+7',
-  github: 'https://github.com/toek',
-  linkedin: 'https://linkedin.com/in/toek',
-  telegram: 'https://t.me/toek',
-  instagram: 'https://instagram.com/toek',
+  github: 'https://github.com/Toek77',
+  linkedin: 'https://www.linkedin.com/in/toek-tak-849049417/',
+  telegram: 'https://t.me/+855098952323',
+  instagram: 'https://instagram.com/tak.toek.7',
   roles: [
-    'Full-Stack Web Developer',
-    'Vue.js Frontend Dev',
-    'NestJS Backend Dev',
-    'UI/UX with Figma',
+    'Vue 3 Frontend Developer',
+    'NestJS Backend Developer',
+    'Computer Science Student @ ITC',
+    'UI/UX Enthusiast',
     'Open to Internships',
   ],
   stats: [
-    { value: '5+', label: 'Projects Built' },
+    { value: '3', label: 'Projects Built' },
     { value: '10+', label: 'Technologies' },
-    { value: '3+', label: 'Year Learning' },
+    { value: '4', label: 'Years Learning' },
   ],
-  tags: ['Vue.js Intern Track', 'Open to Opportunities', 'Phnom Penh 🇰🇭'],
+  tags: ['Web Developer Intern', 'Open to Opportunities', 'Phnom Penh'],
+}
+
+// About page data
+export const aboutStats = [
+  { value: '3', label: 'Projects Built' },
+  { value: '10+', label: 'Technologies Learned' },
+  { value: '4', label: 'Years Learning' },
+]
+
+export const aboutQuickInfo = {
+  education: 'B.Eng. Computer Science @ ITC (2022–2027)',
+  status: 'Open to Internship',
+  languages: 'Khmer (Native) — English (Proficiency)',
+  coursework:
+    'Web & App Dev, Software Engineering, Database Systems, DevOps, Mobile Development, Computer Networks',
 }
 
 export const services: Service[] = [
@@ -96,19 +114,19 @@ export const services: Service[] = [
     icon: 'layers',
     title: 'Frontend Development',
     color: 'primary',
-    desc: 'Vue 3, TypeScript, Tailwind CSS, responsive SPAs with smooth animations.',
+    desc: 'Vue 3, TypeScript, Tailwind CSS, Pinia, Vue Router — building clean, responsive SPAs with smooth animations.',
   },
   {
     icon: 'server',
     title: 'Backend Development',
     color: 'secondary',
-    desc: 'NestJS, Node.js, PostgreSQL, TypeORM, REST API design and GraphQL.',
+    desc: 'NestJS, REST API design, PostgreSQL + TypeORM, MongoDB — solid server-side foundations.',
   },
   {
     icon: 'terminal',
-    title: 'DevOps & Hosting',
+    title: 'Tools & Workflow',
     color: 'accent',
-    desc: 'Docker, Git, Linux server hosting, Nginx, domain configuration.',
+    desc: 'Docker, Git, GitHub, Supabase, Postman, Figma — productive dev workflows from design to deployment.',
   },
 ]
 
@@ -116,59 +134,38 @@ export const projects: Project[] = [
   {
     id: 1,
     title: 'Cambodia Tour Booking System',
-    type: 'fullstack',
-    desc: 'Full-stack tour booking platform. Vue 3 frontend with Tailwind CSS, NestJS REST API, TypeORM, and PostgreSQL. Features booking management, admin dashboard, and role-based access control.',
-    tags: ['Vue.js 3', 'NestJS', 'PostgreSQL', 'TypeORM', 'Docker'],
+    type: 'Team Project · Full-Stack Developer',
+    date: 'Mar 2026 – Present',
+    desc: 'A full-stack tour booking platform with Vue 3 frontend, NestJS REST API secured with JWT guards, PostgreSQL via TypeORM, and an admin panel with role-based access control, revenue tracking, and provider verification.',
+    tags: ['Vue 3', 'NestJS', 'PostgreSQL', 'TypeORM', 'Tailwind CSS'],
     tagColors: ['primary', 'secondary', 'accent', 'primary', 'secondary'],
-    github: '#',
+    github: 'https://github.com/Toek77',
     featured: true,
     mockup: 'dashboard',
   },
   {
     id: 2,
-    title: 'Star Tech Shop',
-    type: 'fullstack',
-    desc: 'Full-stack ecommerce for electronic devices. Vue 3 frontend, NestJS + PostgreSQL backend. UI designed in Figma before development.',
-    tags: ['Vue.js 3', 'NestJS', 'PostgreSQL', 'Figma'],
+    title: 'Startech Electronic Shop Website',
+    type: 'Team Project · Frontend Developer',
+    date: 'Nov 2025 – Jan 2026',
+    desc: 'An e-commerce website for electronics. Built homepage, product listing, product detail, and search pages with dynamic filtering and responsive UI, and integrated all pages with backend REST API for real-time product data rendering.',
+    tags: ['Vue.js', 'Tailwind CSS', 'MongoDB', 'REST API'],
     tagColors: ['primary', 'secondary', 'accent', 'secondary'],
-    github: '#',
-    figma: '#',
+    github: 'https://github.com/Toek77',
     featured: true,
     mockup: 'shop',
   },
   {
     id: 3,
-    title: 'Online Bakery Shop',
-    type: 'frontend',
-    desc: 'Frontend-only ecommerce for a bakery. Product browsing, cart, clean responsive UI with pure HTML, CSS, and vanilla JavaScript.',
-    tags: ['HTML5', 'CSS3', 'JavaScript', 'Frontend Only'],
-    tagColors: ['accent', 'primary', 'secondary', 'muted'],
-    github: '#',
-    live: '#',
+    title: 'Bakery Shop Website',
+    type: 'Individual Project',
+    date: 'Feb 2025',
+    desc: 'A responsive static website for a local bakery with product catalog, menu layout, contact section, and localStorage-based cart. Fully responsive across mobile and desktop.',
+    tags: ['HTML', 'CSS', 'JavaScript'],
+    tagColors: ['accent', 'primary', 'secondary'],
+    github: 'https://github.com/Toek77',
     featured: false,
     mockup: 'bakery',
-  },
-  {
-    id: 4,
-    title: 'Kampot Trip Booking App',
-    type: 'design',
-    desc: 'Mobile app UI/UX for HCI course. High-fidelity Figma prototype for a trip booking app exploring Kampot, Cambodia.',
-    tags: ['Figma', 'UI/UX', 'HCI', 'Mobile Design'],
-    tagColors: ['secondary', 'primary', 'accent', 'secondary'],
-    figma: '#',
-    featured: false,
-    mockup: 'mobile',
-  },
-  {
-    id: 5,
-    title: 'Live Portfolio Deployment',
-    type: 'devops',
-    desc: 'Deployed static HTML portfolio on a live domain server. Linux SSH, SCP file transfer, domain config, and Nginx setup.',
-    tags: ['HTML', 'CSS', 'Linux', 'Nginx', 'SSH'],
-    tagColors: ['accent', 'primary', 'secondary', 'accent', 'primary'],
-    live: '#',
-    featured: false,
-    mockup: 'terminal',
   },
 ]
 
@@ -177,105 +174,156 @@ export const skills: Record<string, SkillCategory> = {
     color: 'primary',
     label: 'Frontend',
     items: [
-      { name: 'Vue.js 3', level: 80 },
-      { name: 'JavaScript', level: 75 },
-      { name: 'TypeScript', level: 60 },
-      { name: 'HTML5 & CSS3', level: 85 },
-      { name: 'Tailwind CSS', level: 75 },
-      { name: 'Figma', level: 65 },
+      { name: 'Vue 3', level: 82 },
+      { name: 'TypeScript', level: 65 },
+      { name: 'Tailwind CSS', level: 78 },
+      { name: 'Pinia', level: 60 },
+      { name: 'Vue Router', level: 70 },
+      { name: 'HTML & CSS', level: 88 },
+      { name: 'JavaScript', level: 78 },
     ],
   },
   backend: {
     color: 'secondary',
     label: 'Backend',
     items: [
-      { name: 'NestJS', level: 70 },
-      { name: 'Node.js', level: 65 },
-      { name: 'PostgreSQL', level: 70 },
+      { name: 'NestJS', level: 72 },
+      { name: 'REST API', level: 75 },
+      { name: 'PostgreSQL', level: 68 },
       { name: 'TypeORM', level: 65 },
-      { name: 'REST API', level: 72 },
-      { name: 'GraphQL', level: 45 },
+      { name: 'MongoDB', level: 55 },
     ],
   },
-  devops: {
+  tools: {
     color: 'accent',
-    label: 'DevOps & Tools',
+    label: 'Tools',
     items: [
-      { name: 'Git & GitHub', level: 80 },
-      { name: 'Docker', level: 40 },
-      { name: 'Linux & SSH', level: 50 },
-      { name: 'Nginx', level: 40 },
-      { name: 'Jenkins', level: 35 },
-      { name: 'VS Code', level: 85 },
+      { name: 'Docker', level: 42 },
+      { name: 'Git & GitHub', level: 82 },
+      { name: 'Supabase', level: 55 },
+      { name: 'Postman', level: 68 },
+      { name: 'Figma', level: 62 },
     ],
   },
 }
 
 export const hobbies = [
-  { icon: '🔬', label: 'Tech Research', desc: 'Always exploring new frameworks, tools, and dev trends.' },
-  { icon: '🎵', label: 'Music', desc: 'Listening to music while coding is non-negotiable.' },
-  { icon: '🎮', label: 'Gaming', desc: 'Unwinding with video games after long sessions.' },
-  { icon: '📺', label: 'YouTube', desc: 'Tech channels, tutorials, and the occasional rabbit hole.' },
-  { icon: '💻', label: 'Vibe Coding', desc: 'Building random experiments just for fun.' },
+  { icon: 'tech', label: 'Tech Research', desc: 'Always exploring new frameworks, tools, and dev trends.' },
+  { icon: 'music', label: 'Music', desc: 'Listening to music while coding is non-negotiable.' },
+  { icon: 'gaming', label: 'Gaming', desc: 'Unwinding with video games after long sessions.' },
+  { icon: 'youtube', label: 'YouTube', desc: 'Tech channels, tutorials, and the occasional rabbit hole.' },
+  { icon: 'code', label: 'Vibe Coding', desc: 'Building random experiments just for fun.' },
 ]
 
 export const experience: Experience[] = [
   {
-    period: '2023–Present',
-    title: 'Web Development Student',
-    org: 'Institute of Technology of Cambodia',
+    period: '2026',
+    title: 'Year 4 — Present',
+    org: 'Targeting Internships & Master\'s',
     side: 'right',
     color: 'primary',
     points: [
-      'Full-stack program: Vue.js, NestJS, PostgreSQL, GraphQL, DevOps basics, HCI.',
-      'Building real-world capstone projects each semester.',
-      'Team projects covering frontend + backend + Figma design workflows.',
+      'Seeking web development internship opportunities in frontend or full-stack roles.',
+      'Exploring master\'s degree programs abroad for continued growth.',
+    ],
+  },
+  {
+    period: '2026',
+    title: 'Portfolio + CV — Internship Ready',
+    org: 'Personal Branding',
+    side: 'left',
+    color: 'secondary',
+    points: [
+      'Built this 6-theme sky portfolio with Vue 3 to showcase projects and skills.',
+      'Prepared CV targeting web development internships.',
+    ],
+  },
+  {
+    period: '2026',
+    title: 'Souvenir Shop — Flutter App',
+    org: 'Mobile Development',
+    side: 'right',
+    color: 'accent',
+    points: [
+      'Built a Khmer Heritage Gifts browsing app with Flutter and go_router.',
+      'Explored cross-platform mobile development and state management.',
+    ],
+  },
+  {
+    period: '2025',
+    title: 'Year 4 — Backend & DevOps',
+    org: 'ITC · GIC Department',
+    side: 'left',
+    color: 'primary',
+    points: [
+      'Hands-on with Docker, Jenkins, Ansible, and NestJS API development.',
+      'Configured OpenLDAP directories and Cisco Packet Tracer network labs.',
+    ],
+  },
+  {
+    period: '2025',
+    title: 'Startech Electronic Shop',
+    org: 'Team Project · Frontend Developer',
+    side: 'right',
+    color: 'secondary',
+    points: [
+      'Built e-commerce frontend with Vue 3, component-driven design, and MongoDB.',
+      'Integrated dynamic filtering, responsive UI, and REST API data rendering.',
     ],
   },
   {
     period: '2024',
     title: 'Cambodia Tour Booking System',
-    org: 'Capstone Project (Solo)',
-    side: 'left',
-    color: 'secondary',
-    points: [
-      'Designed schema, built NestJS API, developed Vue 3 admin dashboard.',
-      'Role-based access, booking management, tour listing features.',
-      'TypeORM migrations, Docker deployment.',
-    ],
-  },
-  {
-    period: '2024',
-    title: 'Star Tech Shop',
-    org: 'Team Project',
-    side: 'right',
-    color: 'primary',
-    points: [
-      'Frontend and backend contribution.',
-      'Figma prototype before Vue 3 + NestJS implementation.',
-      'Product listing, cart, checkout, admin panel.',
-    ],
-  },
-  {
-    period: '2024',
-    title: 'Kampot Trip Booking App',
-    org: 'HCI Course',
+    org: 'Team Project · Full-Stack Developer',
     side: 'left',
     color: 'accent',
     points: [
-      'User research, wireframes, high-fidelity Figma prototype.',
-      'Applied HCI principles: accessibility, user flow, usability testing.',
+      'Full-stack: Vue 3, NestJS, PostgreSQL — JWT auth, admin panel, TypeORM.',
+      'Role-based access control, revenue tracking, and provider verification.',
     ],
   },
   {
     period: '2024',
-    title: 'Server Deployment',
-    org: 'DevOps Practice',
+    title: 'Year 3 — Joined GIC Department',
+    org: 'ITC · Computer Science',
     side: 'right',
+    color: 'primary',
+    points: [
+      'Selected Génie Informatique et Communication (GIC) as major.',
+      'Picked up Vue 3 and Tailwind CSS for modern frontend development.',
+    ],
+  },
+  {
+    period: '2023',
+    title: 'Year 2 — CS Fundamentals',
+    org: 'ITC · Foundation Year',
+    side: 'left',
     color: 'secondary',
     points: [
-      'Hosted portfolio on live domain server.',
-      'Linux SSH, SCP, domain config, Nginx setup.',
+      'Studied advanced mathematics, data structures, and basic CS architecture.',
+      'Built proficiency with C, C++, Python, and development tools like VS Code.',
+    ],
+  },
+  {
+    period: '2022',
+    title: 'Year 1 — Engineering Foundations',
+    org: 'ITC · Foundation Year',
+    side: 'right',
+    color: 'accent',
+    points: [
+      'Built foundations in C programming, mathematics, and algorithms.',
+      'Adapted to university life and engineering problem-solving.',
+    ],
+  },
+  {
+    period: '2022',
+    title: 'Entered ITC',
+    org: 'Graduated High School',
+    side: 'left',
+    color: 'primary',
+    points: [
+      'Enrolled in the Institute of Technology of Cambodia.',
+      'Started the journey toward a B.Eng. in Computer Science.',
     ],
   },
 ]

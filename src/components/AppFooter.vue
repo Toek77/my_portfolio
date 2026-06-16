@@ -48,9 +48,9 @@ const year = new Date().getFullYear()
   .footer__inner { padding: 0 40px; }
 }
 @media (max-width: 768px) {
-  .footer__inner { padding: 0 24px; }
+  .footer__inner { padding: 0 32px; }
 }
 @media (max-width: 500px) {
-  .footer__inner { padding: 0 16px; flex-direction: column; gap: 12px; }
+  .footer__inner { padding: 0 20px; flex-direction: column; gap: 12px; }
 }
 </style>

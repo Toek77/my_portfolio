@@ -7,7 +7,7 @@
       :style="{ animation: floatAnims[i] }"
     >
       <span class="stat-card__number">
-        {{ stat.value }}<span class="stat-card__plus">+</span>
+        {{ stat.value }}<span v-if="stat.plus !== false" class="stat-card__plus">+</span>
       </span>
       <span class="stat-card__label" v-html="stat.label" />
     </div>
@@ -85,6 +85,8 @@ const floatAnims = [
 @media (max-width: 500px) {
   .stats-grid {
     grid-template-columns: 1fr;
+    max-width: 300px;
+    margin: 0 auto;
   }
   .stat-card {
     padding: 24px 28px;

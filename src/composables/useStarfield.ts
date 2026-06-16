@@ -83,17 +83,18 @@ export function initStarfield(
   }
 
   function trySpawnShootingStar() {
-    if (Math.random() > 0.008) return
+    if (themeRef.value.name === 'evening') return
+    if (Math.random() > 0.004) return
     const angle = Math.PI / 4 + (Math.random() - 0.5) * 0.5
-    const speed = 4 + Math.random() * 6
+    const speed = 2 + Math.random() * 3
     shootingStars.push({
       x: Math.random() * canvas!.width * 0.8,
       y: Math.random() * canvas!.height * 0.3,
       vx: Math.cos(angle) * speed,
       vy: Math.sin(angle) * speed,
       life: 0,
-      maxLife: 40 + Math.random() * 30,
-      opacity: 0.6 + Math.random() * 0.4,
+      maxLife: 60 + Math.random() * 40,
+      opacity: 0.4 + Math.random() * 0.3,
     })
   }
 
